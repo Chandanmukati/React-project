@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Chat - Mental Health System</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <h2>Live Chat</h2>
+        <div style="margin-bottom: 10px;">
+            <input type="text" id="target-id" placeholder="Enter Recipient User ID" style="width: 200px;">
+        </div>
+
+        <div id="chat-container">
+            <ul id="messages"></ul>
+            <form id="chat-form" class="chat-input">
+                <input id="m" autocomplete="off" placeholder="Type a message..." />
+                <button>Send</button>
+            </form>
+        </div>
+        <button onclick="window.location.href='dashboard.html'" class="secondary" style="margin-top:20px">Back to
+            Dashboard</button>
+    </div>
+
+    <script>
+        const socket = io();
+        const form = document.getElementById('chat-form');
+        const input = document.getElementById('m');
+        const messages = document.getElementById('messages');
+        const targetInput = document.getElementById('target-id');
+
+        let myId = null;
+        let myName = null;
+
+        // Get My ID
+        fetch('/api/auth/me').then(res => res.json()).then(user => {
+            myId = user.id;
+            myName = user.name;
+            socket.emit('join', myId);
+
+            const item = document.createElement('li');
+            item.textContent = `Connected as ${user.name}. Your ID is: ${user.id}`;
+            item.style.color = 'gray';
+            messages.appendChild(item);
+        });
+
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            if (input.value && targetInput.value) {
+                // Emit to Server
+                socket.emit('chatMessage', {
+                    fromId: myId,
+                    fromName: myName, // send name for display
+                    toId: targetInput.value,
+                    message: input.value
+                });
+
+                // Display my own message
+                addMessage(myName, input.value, true);
+                input.value = '';
+            }
+        });
+
+        socket.on('message', function (msg) {
+            addMessage(msg.fromName, msg.message, false);
+        });
+
+        function addMessage(sender, text, isMe) {
+            const item = document.createElement('li');
+            item.textContent = `${sender}: ${text}`;
+            item.className = isMe ? 'message-sent' : 'message-received';
+            messages.appendChild(item);
+            messages.scrollTop = messages.scrollHeight;
+        }
+    </script>
+</body>
+
+</html>

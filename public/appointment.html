@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Book Appointment</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h2>Book Appointment</h2>
+        <form id="appt-form">
+            <input type="text" id="c-id" placeholder="Counselor ID" required>
+            <input type="date" id="date" required>
+            <textarea id="notes" placeholder="Reason/Notes"></textarea>
+            <button type="submit">Book</button>
+        </form>
+        <button onclick="window.history.back()" class="secondary">Cancel</button>
+    </div>
+    <script>
+        document.getElementById('appt-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const counselor_id = document.getElementById('c-id').value;
+            const date = document.getElementById('date').value;
+            const notes = document.getElementById('notes').value;
+
+            const res = await fetch('/api/appointments/book', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ counselor_id, date, notes })
+            });
+
+            if (res.ok) {
+                alert('Booked!');
+                window.location.href = 'dashboard.html';
+            } else {
+                alert('Error booking');
+            }
+        });
+    </script>
+</body>
+
+</html>

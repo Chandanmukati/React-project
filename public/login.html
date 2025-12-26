@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health System - Login</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-card">
+            <div class="login-header">
+                <h1>Welcome Back</h1>
+                <p>Sign in to access the Mental Health System</p>
+            </div>
+
+            <div id="error-msg" style="color: #ef4444; margin-bottom: 10px; font-size: 0.9em; min-height: 20px;"></div>
+
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+            </form>
+
+            <p style="margin-top: 1.5rem; font-size: 0.9rem; color: #6b7280;">
+                Don't have an account? <a href="#" onclick="toggleRegister()" style="font-weight: 500;">Register
+                    here</a>
+            </p>
+
+            <form id="register-form" class="hidden"
+                style="margin-top: 2rem; border-top: 1px solid #e5e7eb; padding-top: 1.5rem;">
+                <h3 style="margin-bottom: 1rem; color: #374151;">Create Account</h3>
+                <input type="text" id="reg-fullname" placeholder="Full Name" required>
+                <input type="text" id="reg-username" placeholder="Username" required>
+                <input type="password" id="reg-password" placeholder="Password" required>
+                <select id="reg-role">
+                    <option value="Parent">Parent</option>
+                    <option value="Teacher">Teacher</option>
+                    <option value="Counselor">Counselor</option>
+                </select>
+                <button type="submit" style="background-color: var(--secondary);">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

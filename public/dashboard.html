@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mental Health System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Dashboard</h1>
+            <div id="user-info">Loading...</div>
+            <button onclick="logout()" class="secondary">Logout</button>
+        </header>
+
+        <!-- Parent View -->
+        <div id="parent-view" class="hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>My Children</h3>
+                    <div id="children-list"></div>
+                    <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 1.5rem 0;">
+
+                    <h4>Add New Child</h4>
+                    <form id="add-student-form">
+                        <input type="text" id="s-name" placeholder="Name" required>
+                        <input type="number" id="s-age" placeholder="Age" required>
+                        <input type="text" id="s-grade" placeholder="Grade" required>
+                        <button type="submit">Add Child</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <h3>Appointments</h3>
+                    <div id="parent-appointments" style="margin-bottom: 1rem;"></div>
+                    <button onclick="window.location.href='appointment.html'" class="secondary">Book New
+                        Appointment</button>
+                </div>
+
+                <div class="card">
+                    <h3>Communication</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Connect with your assigned counselor.</p>
+                    <button onclick="window.location.href='chat.html'">Open Chat with Counselor</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Counselor View -->
+        <div id="counselor-view" class="hidden">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <h3>All Students</h3>
+                    <div id="all-students-list"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Appointment Requests</h3>
+                    <div id="counselor-appointments"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Communication</h3>
+                    <p style="color: var(--text-muted); margin-bottom: 1rem;">Chat with parents.</p>
+                    <button onclick="window.location.href='chat.html'">Open Chat</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        async function logout() {
+            await fetch('/api/auth/logout');
+            window.location.href = '/login.html';
+        }
+    </script>
+</body>
+
+</html>
